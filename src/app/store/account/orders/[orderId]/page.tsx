@@ -52,7 +52,7 @@ export default function OrderDetailsPage({
         <div>
           <Link
             href="/store/account/orders"
-            className="text-xs text-blue-700 hover:underline"
+            className="text-xs text-primary hover:underline"
           >
             ← My orders
           </Link>

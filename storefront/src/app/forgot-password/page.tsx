@@ -15,7 +15,7 @@ export default function ForgotPasswordPage() {
         fields={[{ name: "email", label: "Email", type: "email", autoComplete: "email", required: true }]}
       />
       <p className="mt-4 text-sm">
-        <Link href="/login" className="text-blue-600">
+        <Link href="/login" className="text-green-700">
           Back to sign in
         </Link>
       </p>

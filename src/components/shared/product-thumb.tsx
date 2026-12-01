@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 
 const ICONS = [RefrigeratorIcon, SofaIcon, TvIcon, BedDoubleIcon, WashingMachineIcon, ArmchairIcon];
 const GRADIENTS = [
-  "from-orange-500 to-orange-700",
-  "from-teal-600 to-teal-900",
+  "from-green-500 to-green-700",
+  "from-green-600 to-green-900",
   "from-stone-500 to-stone-700",
-  "from-amber-500 to-orange-700",
-  "from-cyan-700 to-teal-900",
-  "from-rose-400 to-orange-600",
+  "from-lime-500 to-green-700",
+  "from-emerald-700 to-green-900",
+  "from-lime-500 to-emerald-700",
 ];
 
 function hash(text: string): number {

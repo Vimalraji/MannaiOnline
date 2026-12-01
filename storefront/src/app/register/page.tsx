@@ -26,7 +26,7 @@ export default async function RegisterPage() {
       />
       <p className="mt-4 text-sm text-slate-600">
         Already registered?{" "}
-        <Link href="/login" className="text-blue-600">
+        <Link href="/login" className="text-green-700">
           Sign in
         </Link>
       </p>

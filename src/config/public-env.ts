@@ -7,7 +7,7 @@ import { resolvePublicAppUrl } from "@/config/resolve-env";
  * must be referenced statically — never through a computed key.
  */
 const publicEnvSchema = z.object({
-  NEXT_PUBLIC_APP_NAME: z.string().min(1).default("Sri Balamurugan Home Appliances"),
+  NEXT_PUBLIC_APP_NAME: z.string().min(1).default("MannaiOnline Home Appliances"),
   NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3002"),
 });
 

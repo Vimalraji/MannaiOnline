@@ -26,7 +26,7 @@ export default function TrainingPage() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={settings.trainingImage || "/images/catalog/kitchen-built-in.webp"}
-        alt="Demos & Workshops at Sri Balamurugan"
+        alt="Demos & Workshops at MannaiOnline"
         className="mb-6 max-h-64 w-full rounded-lg object-cover"
       />
       {visible.length === 0 ? (

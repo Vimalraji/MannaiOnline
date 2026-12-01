@@ -35,7 +35,7 @@ export default function MyOrdersPage() {
                 <b className="tabular-nums">{inr(o.total)}</b>
               </div>
               <p className="mt-2 line-clamp-1 text-sm text-slate-600">{o.items.map((i) => i.name).join(", ")}</p>
-              <Link href={`/store/account/orders/${o.id}`} className="mt-2 inline-block text-sm font-semibold text-blue-700">Track / view details →</Link>
+              <Link href={`/store/account/orders/${o.id}`} className="mt-2 inline-block text-sm font-semibold text-primary">Track / view details →</Link>
             </li>
           ))}
         </ul>

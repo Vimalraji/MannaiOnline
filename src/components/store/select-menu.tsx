@@ -126,14 +126,14 @@ export function SelectMenu({
         aria-activedescendant={open ? `${listId}-option-${activeIndex}` : undefined}
         onClick={() => (open ? closeMenu() : openMenu())}
         className={cn(
-          "flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#e8dfd2] bg-white px-2.5 text-sm font-medium text-[#1c2b30] shadow-sm transition-colors duration-150 hover:border-[#d6c7b2] hover:bg-[#fdfbf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c]/25",
+          "flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-[#dae8d3] bg-white px-2.5 text-sm font-medium text-[#14261a] shadow-sm transition-colors duration-150 hover:border-[#bdd6b1] hover:bg-[#fbfdfa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a0c]/25",
           triggerClassName,
         )}
       >
         <span className="min-w-0 truncate text-left">{selectedLabel}</span>
         <ChevronDown
           aria-hidden="true"
-          className={cn("size-4 shrink-0 text-[#0e3b43] transition-transform duration-200", open && "rotate-180")}
+          className={cn("size-4 shrink-0 text-[#0a3d0c] transition-transform duration-200", open && "rotate-180")}
         />
       </button>
       <div
@@ -142,7 +142,7 @@ export function SelectMenu({
         aria-label={ariaLabel}
         aria-hidden={!open}
         className={cn(
-          "absolute top-[calc(100%+0.35rem)] z-50 min-w-[11rem] origin-top rounded-lg border border-[#e8dfd2] bg-white p-1.5 shadow-[0_10px_24px_-14px_rgba(8,45,80,0.28)] transition duration-150 ease-out",
+          "absolute top-[calc(100%+0.35rem)] z-50 min-w-[11rem] origin-top rounded-lg border border-[#dae8d3] bg-white p-1.5 shadow-[0_10px_24px_-14px_rgba(10,61,12,0.28)] transition duration-150 ease-out",
           open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-1 scale-95 opacity-0",
           align === "end" ? "right-0" : "left-0",
           menuClassName,
@@ -164,13 +164,13 @@ export function SelectMenu({
               className={cn(
                 "flex w-full items-center justify-between gap-3 rounded-md px-2.5 py-2 text-left text-sm transition-colors",
                 selected
-                  ? "bg-[#fff1e8] font-semibold text-[#9a3412]"
-                  : "text-[#1c2b30] hover:bg-[#faf7f2]",
-                active && !selected && "bg-[#faf7f2] text-[#0e3b43]",
+                  ? "bg-[#e9f7e1] font-semibold text-[#155c08]"
+                  : "text-[#14261a] hover:bg-[#f7faf5]",
+                active && !selected && "bg-[#f7faf5] text-[#0a3d0c]",
               )}
             >
               <span className="min-w-0 truncate">{option.label}</span>
-              {selected ? <Check aria-hidden="true" className="size-4 shrink-0 text-[#c2410c]" /> : null}
+              {selected ? <Check aria-hidden="true" className="size-4 shrink-0 text-[#1f7a0c]" /> : null}
             </button>
           );
         })}

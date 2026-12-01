@@ -64,13 +64,14 @@ export default function RegisterPage() {
   return (
     <AuthCard
       title="Create an account"
-      subtitle="Shop home appliances and furniture from Sri Balamurugan."
+      subtitle="Shop home appliances and furniture from MannaiOnline."
     >
       <form
         noValidate
         onSubmit={handleSubmit((v) => {
           const r = registerCustomer({
             firstName: v.firstName,
+            password: v.password,
             lastName: v.lastName,
             email: v.email,
             phone: v.phone,

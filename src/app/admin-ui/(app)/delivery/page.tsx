@@ -19,7 +19,7 @@ import {
   SheetDescription,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { useCollection, useSettings } from "@/hooks/use-collection";
+import { useCollection } from "@/hooks/use-collection";
 import { setOrderStatus } from "@/lib/frontend-services/actions";
 import {
   formatDate,
@@ -31,7 +31,6 @@ import type { OrderStatus } from "@/types/commerce";
 
 export default function DeliveryPage() {
   const { items: orders } = useCollection(COLLECTIONS.orders);
-  const [settings] = useSettings();
   const [openId, setOpenId] = useState<string | null>(null);
   const shippable = orders.filter((o) => o.orderStatus !== "Cancelled");
   const open = orders.find((o) => o.id === openId) ?? null;
@@ -52,7 +51,7 @@ export default function DeliveryPage() {
     <div className="space-y-6">
       <PageHead
         title="Delivery"
-        description={`Current delivery mode: ${settings.deliveryMode}. Shiprocket data is simulated in Phase 1.`}
+        description="Record courier and AWB details and move orders through delivery."
       />
       <DataGrid
         onRowClick={record.view}
@@ -76,12 +75,6 @@ export default function DeliveryPage() {
               ] as OrderStatus[]
             ).map((s) => ({ value: s, label: orderStatusLabel(s) })),
             get: (o) => o.orderStatus,
-          },
-          {
-            id: "mode",
-            label: "Mode",
-            options: ["Manual", "Shiprocket"],
-            get: (o) => o.shipment.mode,
           },
         ]}
         columns={[
@@ -217,7 +210,6 @@ export default function DeliveryPage() {
                   label: "Delivery Address",
                   value: `${record.record.shippingAddress.line1}, ${record.record.shippingAddress.city}, ${record.record.shippingAddress.state} - ${record.record.shippingAddress.pincode}`,
                 },
-                { label: "Mode", value: record.record.shipment.mode },
                 { label: "Courier", value: record.record.shipment.courier },
                 { label: "AWB", value: record.record.shipment.awb },
                 {

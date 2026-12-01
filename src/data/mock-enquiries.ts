@@ -115,7 +115,7 @@ export const MOCK_SUPPORT: SupportEnquiry[] = [
     message: "My front load washer was delivered yesterday. When will the technician come for installation and demo?",
     priority: "Medium",
     name: "Adrian Fernandes",
-    email: "customer@sribalamurugan.in",
+    email: "customer@mannaionline.in",
     phone: "9876543210",
     status: "Reviewing",
     adminNotes: "Technician visit scheduled for tomorrow 11 AM.",

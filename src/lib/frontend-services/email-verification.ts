@@ -7,7 +7,7 @@
  * says so; a real backend replaces this with an emailed code.
  */
 
-export const VERIFICATION_KEY = "sribalamurugan.v1.email-verification";
+export const VERIFICATION_KEY = "mannaionline.v1.email-verification";
 export const VERIFICATION_TTL_MS = 10 * 60 * 1000;
 
 export interface VerificationEntry {

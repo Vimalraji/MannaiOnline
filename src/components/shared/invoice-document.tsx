@@ -58,13 +58,13 @@ export function InvoiceDocument({ invoice, order }: { invoice: Invoice; order: O
       <article className="bg-card text-card-foreground mx-auto max-w-3xl rounded-xl border p-8 shadow-sm print:border-0 print:shadow-none">
         <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-5">
           <div>
-            <Logo className="mb-2 h-auto w-[70mm]" />
+            <Logo className="mb-2 h-auto w-[50mm]" />
             <h2 className="font-display text-xl font-semibold">{settings.organizationName}</h2>
             <p className="text-muted-foreground mt-1 max-w-xs text-sm">{settings.organizationAddress}</p>
             <p className="text-muted-foreground text-sm">GSTIN: {settings.organizationGstin}</p>
           </div>
-          <div className="text-right text-sm sm:pt-[26mm]">
-            <p className="text-lg font-semibold tracking-wide uppercase">Tax Invoice</p>
+          <div className="text-right text-sm sm:pt-[23mm]">
+            <p className="text-lg font-semibold tracking-wide uppercase">Tax Invoice{invoice.status === "Void" ? " (Void)" : ""}</p>
             <p>No: {invoice.number}</p>
             <p>Date: {formatDate(invoice.issuedAt)}</p>
             <p>Order: {order.id}</p>

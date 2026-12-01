@@ -21,7 +21,7 @@ export default async function VerifyEmailPage({
       ) : (
         <p className="text-sm">
           This link is incomplete.{" "}
-          <Link href="/login" className="text-blue-600">
+          <Link href="/login" className="text-green-700">
             Back to sign in
           </Link>
         </p>

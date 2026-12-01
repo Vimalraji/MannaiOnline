@@ -155,7 +155,6 @@ export default function OrderDetailPage({
             {s.awb || s.courier ? (
               <DetailGrid
                 items={[
-                  { label: "Delivery mode", value: s.mode },
                   { label: "Courier", value: s.courier || "-" },
                   {
                     label: "AWB number",

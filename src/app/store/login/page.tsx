@@ -10,7 +10,7 @@ import { z } from "zod";
 
 import { useAuth } from "@/components/store/auth-context";
 import { AuthCard, FieldError, authInput } from "@/components/store/auth-card";
-import { DEMO_CUSTOMER_EMAIL } from "@/data/mock-customers";
+import { DEMO_CUSTOMER_EMAIL, DEMO_CUSTOMER_PASSWORD } from "@/data/mock-customers";
 
 const schema = z.object({
   email: z.string().trim().min(1, "Email is required").pipe(z.email("Enter a valid email address")),
@@ -62,7 +62,7 @@ function LoginForm() {
         <button type="submit" className="bg-primary hover:bg-primary-hover w-full rounded-md py-2.5 text-sm font-bold text-white">Sign in</button>
       </form>
       <p className="mt-4 text-center text-sm text-slate-600">New here? <Link href="/store/register" className="text-primary-dark font-semibold hover:underline">Create an account</Link></p>
-      <p className="mt-4 rounded-md bg-slate-50 p-3 text-xs text-slate-600"><b>Demo:</b> {DEMO_CUSTOMER_EMAIL} with any password of 8+ characters. Sign-in is simulated in your browser.</p>
+      <p className="mt-4 rounded-md bg-slate-50 p-3 text-xs text-slate-600"><b>Demo:</b> {DEMO_CUSTOMER_EMAIL} / {DEMO_CUSTOMER_PASSWORD}. Sign-in is simulated in your browser.</p>
     </AuthCard>
   );
 }

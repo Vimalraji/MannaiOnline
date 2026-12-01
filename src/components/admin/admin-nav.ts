@@ -1,7 +1,7 @@
 import {
   BadgePercentIcon,
   BarChart3Icon,
-  // BoxesIcon, // used only by the disabled Inventory menu
+  BoxesIcon,
   BuildingIcon,
   ClipboardListIcon,
   CreditCardIcon,
@@ -81,6 +81,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     label: "Stock & Pricing",
     items: [
       { label: "Purchase Entry", href: p("purchases"), icon: ShoppingBagIcon },
+      { label: "Stock In / Out", href: p("stock"), icon: BoxesIcon },
       // DISABLED: this application has no separate Inventory module.
       // {
         // label: "Inventory",

@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     default: publicEnv.NEXT_PUBLIC_APP_NAME,
     template: `%s · ${publicEnv.NEXT_PUBLIC_APP_NAME}`,
   },
-  description: "Sri Balamurugan Home Appliances & Furniture: store and administration console.",
+  description: "MannaiOnline Home Appliances & Furniture: store and administration console.",
   // An internal business system should never appear in a search index.
   robots: { index: false, follow: false },
-  icons: { icon: "/brand/sri-balamurugan-mark.svg", apple: "/brand/sri-balamurugan-mark.png" },
+  icons: { icon: "/brand/mannai-online-mark.png", apple: "/brand/mannai-online-icon.png" },
 };
 
 export const viewport: Viewport = {

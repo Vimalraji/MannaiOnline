@@ -66,7 +66,7 @@ const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 1 })
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 
 async function main(): Promise<void> {
-  const organizationName = readEnv("SEED_ORG_NAME", "Sri Balamurugan Home Appliances");
+  const organizationName = readEnv("SEED_ORG_NAME", "MannaiOnline Home Appliances");
   const organizationCode = readEnv("SEED_ORG_CODE", "NK");
   const branchCode = readEnv("SEED_BRANCH_CODE", "HO");
   const branchName = readEnv("SEED_BRANCH_NAME", "Head Office");

@@ -57,8 +57,11 @@ const cu = (
   createdAt: `2026-0${(n % 8) + 1}-0${(n % 8) + 1}T08:00:00.000Z`,
 });
 
-/** Demo storefront account: any password of 8+ characters works in Phase 1. */
-export const DEMO_CUSTOMER_EMAIL = "customer@sribalamurugan.in";
+/** Password of the seeded demo accounts, which store none of their own. */
+export const DEMO_CUSTOMER_PASSWORD = "Customer@123";
+
+/** Demo storefront account. */
+export const DEMO_CUSTOMER_EMAIL = "customer@mannaionline.in";
 
 export const MOCK_CUSTOMERS: Customer[] = [
   cu(

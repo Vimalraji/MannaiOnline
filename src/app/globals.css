@@ -7,47 +7,47 @@
  * rather than raw colours, so density and palette are adjustable in one place.
  * Light and dark palettes share the same roles; `.dark` on `html` swaps them.
  *
- * Sri Balamurugan Home Appliances: warm cream workspace, white surfaces, deep teal ink and burnt-orange primary
+ * MannaiOnline Home Appliances: pale green workspace, white surfaces, deep forest ink and leaf-green primary
  * actions. Roles stay stable; `.dark` swaps the same roles for a dark palette.
  */
 :root {
   --radius: 0.625rem;
-  --accent-h: 21;
-  --accent-s: 88;
+  --accent-h: 110;
+  --accent-s: 82;
   --accent-l: 40;
   --accent-a: 1;
   --accent-hue: var(--accent-h);
   --accent-fg-light: #ffffff;
-  --accent-fg-dark: #1c2b30;
+  --accent-fg-dark: #14261a;
 
-  --brand-from: #0e3b43;
-  --brand-to: #134e57;
+  --brand-from: #0a3d0c;
+  --brand-to: #0f5210;
 
-  --background: #faf7f2;
-  --foreground: #1c2b30;
+  --background: #f7faf5;
+  --foreground: #14261a;
 
   --surface: #ffffff;
-  --surface-foreground: #1c2b30;
-  --surface-muted: #f3ede4;
+  --surface-foreground: #14261a;
+  --surface-muted: #ecf5e7;
 
   --card: #ffffff;
-  --card-foreground: #1c2b30;
+  --card-foreground: #14261a;
 
   --popover: #ffffff;
-  --popover-foreground: #1c2b30;
+  --popover-foreground: #14261a;
 
-  --primary: #c2410c;
+  --primary: #1f7a0c;
   --primary-foreground: var(--accent-fg-light);
-  --primary-hover: #9a3412;
+  --primary-hover: #155c08;
 
-  --secondary: #f3ede4;
-  --secondary-foreground: #0e3b43;
+  --secondary: #ecf5e7;
+  --secondary-foreground: #0a3d0c;
 
-  --muted: #f3ede4;
+  --muted: #ecf5e7;
   --muted-foreground: #64748b;
 
-  --accent: #f3ede4;
-  --accent-foreground: #0e3b43;
+  --accent: #ecf5e7;
+  --accent-foreground: #0a3d0c;
 
   --destructive: oklch(0.55 0.19 26);
   --destructive-foreground: oklch(0.99 0.005 26);
@@ -61,22 +61,22 @@
   --info: hsl(var(--accent-h) calc(var(--accent-s) * 1%) calc(var(--accent-l) * 1%));
   --info-foreground: var(--accent-fg-light);
 
-  --border: #e8dfd2;
-  --input: #e8dfd2;
-  --ring: #c2410c;
+  --border: #dae8d3;
+  --input: #dae8d3;
+  --ring: #1f7a0c;
 
-  /* Light admin rail — white navigation surface on the light-blue workspace */
+  /* Light admin rail — white navigation surface on the pale green workspace */
   --sidebar: #ffffff;
-  --sidebar-foreground: #1c2b30;
+  --sidebar-foreground: #14261a;
   --sidebar-muted-foreground: #64748b;
-  --sidebar-accent: #f3ede4;
-  --sidebar-accent-foreground: #0e3b43;
-  --sidebar-active: #c2410c;
+  --sidebar-accent: #ecf5e7;
+  --sidebar-accent-foreground: #0a3d0c;
+  --sidebar-active: #1f7a0c;
   --sidebar-active-foreground: #ffffff;
-  --sidebar-border: #e8dfd2;
+  --sidebar-border: #dae8d3;
 
-  --elevation-card: 0 1px 2px rgb(14 59 67 / 0.05);
-  --elevation-float: 0 10px 24px -14px rgb(14 59 67 / 0.16);
+  --elevation-card: 0 1px 2px rgb(10 61 12 / 0.05);
+  --elevation-float: 0 10px 24px -14px rgb(10 61 12 / 0.16);
 
   color-scheme: light;
 }
@@ -84,18 +84,18 @@
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.16 0.02 240);
-  --foreground: oklch(0.94 0.012 220);
+  --background: oklch(0.16 0.02 145);
+  --foreground: oklch(0.94 0.012 145);
 
-  --surface: oklch(0.19 0.022 240);
-  --surface-foreground: oklch(0.94 0.012 220);
-  --surface-muted: oklch(0.18 0.02 240);
+  --surface: oklch(0.19 0.022 145);
+  --surface-foreground: oklch(0.94 0.012 145);
+  --surface-muted: oklch(0.18 0.02 145);
 
-  --card: oklch(0.21 0.024 240);
-  --card-foreground: oklch(0.94 0.012 220);
+  --card: oklch(0.21 0.024 145);
+  --card-foreground: oklch(0.94 0.012 145);
 
-  --popover: oklch(0.21 0.024 240);
-  --popover-foreground: oklch(0.94 0.012 220);
+  --popover: oklch(0.21 0.024 145);
+  --popover-foreground: oklch(0.94 0.012 145);
 
   --primary: hsl(
     var(--accent-h) calc(var(--accent-s) * 1%) calc(min(72, var(--accent-l) + 18) * 1%) / var(--accent-a)
@@ -105,14 +105,14 @@
     var(--accent-h) calc(var(--accent-s) * 1%) calc(min(78, var(--accent-l) + 26) * 1%) / var(--accent-a)
   );
 
-  --secondary: oklch(0.25 0.025 240);
-  --secondary-foreground: oklch(0.92 0.01 220);
+  --secondary: oklch(0.25 0.025 145);
+  --secondary-foreground: oklch(0.92 0.01 145);
 
-  --muted: oklch(0.25 0.022 240);
-  --muted-foreground: oklch(0.72 0.02 220);
+  --muted: oklch(0.25 0.022 145);
+  --muted-foreground: oklch(0.72 0.02 145);
 
-  --accent: oklch(0.27 0.03 220);
-  --accent-foreground: oklch(0.94 0.012 220);
+  --accent: oklch(0.27 0.03 145);
+  --accent-foreground: oklch(0.94 0.012 145);
 
   --destructive: oklch(0.68 0.18 26);
   --destructive-foreground: oklch(0.99 0.005 26);
@@ -128,18 +128,18 @@
   );
   --info-foreground: var(--accent-fg-dark);
 
-  --border: oklch(0.32 0.025 240);
-  --input: oklch(0.32 0.025 240);
+  --border: oklch(0.32 0.025 145);
+  --input: oklch(0.32 0.025 145);
   --ring: hsl(
     var(--accent-h) calc(var(--accent-s) * 1%) calc(min(72, var(--accent-l) + 18) * 1%)
   );
 
-  /* Deep navy rail — matches the control-panel sidebar */
-  --sidebar: oklch(0.18 0.045 250);
-  --sidebar-foreground: oklch(0.9 0.012 250);
-  --sidebar-muted-foreground: oklch(0.68 0.02 250);
-  --sidebar-accent: oklch(0.26 0.05 250);
-  --sidebar-accent-foreground: oklch(0.97 0.008 250);
+  /* Deep green rail — matches the control-panel sidebar */
+  --sidebar: oklch(0.18 0.045 145);
+  --sidebar-foreground: oklch(0.9 0.012 145);
+  --sidebar-muted-foreground: oklch(0.68 0.02 145);
+  --sidebar-accent: oklch(0.26 0.05 145);
+  --sidebar-accent-foreground: oklch(0.97 0.008 145);
   --sidebar-active: hsl(
     var(--accent-h) calc(var(--accent-s) * 1%) calc(min(58, var(--accent-l) + 8) * 1%)
   );
@@ -398,7 +398,7 @@
       color-mix(in oklch, var(--primary) 5%, transparent),
       transparent 55%
     ),
-    linear-gradient(180deg, oklch(0.985 0.003 250) 0%, var(--color-background) 18%);
+    linear-gradient(180deg, oklch(0.985 0.003 145) 0%, var(--color-background) 18%);
 }
 
 @utility workspace-branch-chip {
@@ -572,8 +572,8 @@
   }
 
   .auth-stage {
-    background-color: #0e3b43;
-    background-image: linear-gradient(135deg, #0e3b43 0%, #134e57 60%, #1b6670 100%);
+    background-color: #0a3d0c;
+    background-image: linear-gradient(135deg, #0a3d0c 0%, #0f5210 60%, #1a6b12 100%);
   }
 
   .auth-field {
@@ -749,21 +749,21 @@
 }
 
 .auth-void {
-  background-color: oklch(0.15 0.04 240);
+  background-color: oklch(0.15 0.04 145);
   background-image:
     radial-gradient(
       ellipse 90% 60% at 50% -10%,
-      color-mix(in oklch, oklch(0.55 0.12 210) 35%, transparent),
+      color-mix(in oklch, oklch(0.55 0.12 145) 35%, transparent),
       transparent 58%
     ),
     radial-gradient(
       ellipse 70% 50% at 100% 80%,
-      color-mix(in oklch, oklch(0.45 0.1 195) 28%, transparent),
+      color-mix(in oklch, oklch(0.45 0.1 145) 28%, transparent),
       transparent 55%
     ),
     radial-gradient(
       ellipse 55% 45% at 0% 70%,
-      color-mix(in oklch, oklch(0.35 0.08 250) 40%, transparent),
+      color-mix(in oklch, oklch(0.35 0.08 145) 40%, transparent),
       transparent 50%
     );
 }
@@ -775,17 +775,17 @@
 }
 
 .auth-aurora-a {
-  background: radial-gradient(circle, color-mix(in oklch, oklch(0.6 0.14 205) 45%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in oklch, oklch(0.6 0.14 145) 45%, transparent), transparent 70%);
 }
 
 .auth-aurora-b {
-  background: radial-gradient(circle, color-mix(in oklch, oklch(0.5 0.1 230) 35%, transparent), transparent 68%);
+  background: radial-gradient(circle, color-mix(in oklch, oklch(0.5 0.1 145) 35%, transparent), transparent 68%);
   animation-duration: 20s;
   animation-delay: -6s;
 }
 
 .auth-aurora-c {
-  background: radial-gradient(circle, color-mix(in oklch, oklch(0.55 0.12 190) 30%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in oklch, oklch(0.55 0.12 145) 30%, transparent), transparent 70%);
   animation-duration: 24s;
   animation-delay: -10s;
 }
@@ -812,26 +812,26 @@
 }
 
 .auth-orb-a {
-  background: color-mix(in oklch, oklch(0.58 0.13 205) 40%, transparent);
+  background: color-mix(in oklch, oklch(0.58 0.13 145) 40%, transparent);
 }
 
 .auth-orb-b {
-  background: color-mix(in oklch, oklch(0.5 0.1 230) 32%, transparent);
+  background: color-mix(in oklch, oklch(0.5 0.1 145) 32%, transparent);
 }
 
 .auth-orb-c {
-  background: color-mix(in oklch, oklch(0.45 0.09 195) 36%, transparent);
+  background: color-mix(in oklch, oklch(0.45 0.09 145) 36%, transparent);
 }
 
 .auth-orb-d {
-  background: color-mix(in oklch, oklch(0.55 0.11 215) 22%, transparent);
+  background: color-mix(in oklch, oklch(0.55 0.11 145) 22%, transparent);
 }
 
 .auth-sheen {
   background: linear-gradient(
     115deg,
     transparent 22%,
-    oklch(0.85 0.04 210 / 0.12) 48%,
+    oklch(0.85 0.04 145 / 0.12) 48%,
     transparent 72%
   );
   animation: auth-sheen-pan 14s ease-in-out infinite alternate;
@@ -839,15 +839,15 @@
 
 .auth-mesh {
   background-image:
-    linear-gradient(oklch(0.75 0.04 210 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.75 0.04 210 / 0.1) 1px, transparent 1px);
+    linear-gradient(oklch(0.75 0.04 145 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.75 0.04 145 / 0.1) 1px, transparent 1px);
   background-size: 2.5rem 2.5rem;
   mask-image: radial-gradient(ellipse 72% 62% at 50% 46%, black, transparent 74%);
   animation: auth-mesh-shift 28s linear infinite;
 }
 
 .auth-signal-ring {
-  border: 1px solid color-mix(in oklch, oklch(0.7 0.1 205) 35%, transparent);
+  border: 1px solid color-mix(in oklch, oklch(0.7 0.1 145) 35%, transparent);
   border-radius: 9999px;
   animation: auth-signal-pulse 4.5s ease-out infinite;
 }
@@ -864,9 +864,9 @@
   background: conic-gradient(
     from 90deg,
     transparent,
-    color-mix(in oklch, oklch(0.65 0.12 205) 35%, transparent),
+    color-mix(in oklch, oklch(0.65 0.12 145) 35%, transparent),
     transparent,
-    color-mix(in oklch, oklch(0.55 0.1 230) 25%, transparent),
+    color-mix(in oklch, oklch(0.55 0.1 145) 25%, transparent),
     transparent
   );
   filter: blur(22px);
@@ -1040,7 +1040,7 @@
 }
 
 .dark .app-toast--info {
-  --toast-accent: #7cc0f0;
+  --toast-accent: #8fd46f;
 }
 
 .app-toast-icon {
@@ -1181,13 +1181,13 @@
  * in the admin theme (`accent`), the storefront class is `store-accent`.
  */
 @theme inline {
-  --color-ink: #1c2b30;
-  --color-navy: #0e3b43;
-  --color-navy-2: #134e57;
-  --color-navy-3: #1b6670;
-  --color-primary-dark: #9a3412;
-  --color-primary-soft: #f3ede4;
-  --color-store-accent: #c2410c;
+  --color-ink: #14261a;
+  --color-navy: #0a3d0c;
+  --color-navy-2: #0f5210;
+  --color-navy-3: #1a6b12;
+  --color-primary-dark: #155c08;
+  --color-primary-soft: #ecf5e7;
+  --color-store-accent: #1f7a0c;
   --radius-card: 0.875rem;
   --animate-store-float: store-float 5s ease-in-out infinite;
   --animate-store-pop: store-pop 0.2s ease-out;
@@ -1196,15 +1196,15 @@
 /* The storefront is always light and ignores the admin's theme and accent choice. */
 .store {
   color-scheme: light;
-  --background: #faf7f2;
-  --foreground: #1c2b30;
+  --background: #f7faf5;
+  --foreground: #14261a;
   --surface: #ffffff;
   --card: #ffffff;
-  --border: #e8dfd2;
-  --muted: #f3ede4;
+  --border: #dae8d3;
+  --muted: #ecf5e7;
   --muted-foreground: #64748b;
-  --primary: #c2410c;
-  --primary-hover: #9a3412;
+  --primary: #1f7a0c;
+  --primary-hover: #155c08;
   background: var(--background);
   color: var(--foreground);
 }
@@ -1214,30 +1214,30 @@
   font-family: var(--font-display);
 }
 
-/* Deep teal stage with a subtle teal gradient and a warm orange glow. */
+/* Deep green stage with a subtle gradient and a lime glow. */
 .store .navy-stage {
   background-color: var(--color-navy);
   background-image:
-    radial-gradient(55% 80% at 12% 0%, rgb(194 65 12 / 0.18), transparent 70%),
-    linear-gradient(135deg, #0e3b43 0%, #134e57 55%, #1b6670 100%);
+    radial-gradient(55% 80% at 12% 0%, rgb(108 199 12 / 0.22), transparent 70%),
+    linear-gradient(135deg, #0a3d0c 0%, #0f5210 55%, #1a6b12 100%);
 }
 
 /* Map legacy slate utilities onto the shared palette in one place. */
 .store .bg-slate-50,
 .store .bg-slate-100,
 .store .bg-sky-50 {
-  background-color: #f3ede4;
+  background-color: #ecf5e7;
 }
 
 .store .border-slate-200,
 .store .border-slate-300 {
-  border-color: #e8dfd2;
+  border-color: #dae8d3;
 }
 
 .store .text-slate-900,
 .store .text-slate-800,
 .store .text-slate-700 {
-  color: #1c2b30;
+  color: #14261a;
 }
 
 .store .text-slate-600,
@@ -1252,44 +1252,44 @@
 
 .store .hover\:bg-slate-50:hover,
 .store .hover\:bg-slate-100:hover {
-  background-color: #f3ede4;
+  background-color: #ecf5e7;
 }
 
 .store .hover\:text-slate-900:hover,
 .store .hover\:text-slate-800:hover,
 .store .hover\:text-slate-700:hover {
-  color: #0e3b43;
+  color: #0a3d0c;
 }
 
 /* Shared styling for the few native selects still used in the storefront. */
 .store .store-select {
   appearance: none;
-  border: 1px solid #e8dfd2;
+  border: 1px solid #dae8d3;
   border-radius: 0.5rem;
   background-color: #ffffff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230E3B43' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230A3D0C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.625rem center;
   background-size: 1rem;
   padding-right: 2.25rem;
-  color: #1c2b30;
-  box-shadow: 0 1px 2px rgb(14 59 67 / 0.04);
+  color: #14261a;
+  box-shadow: 0 1px 2px rgb(10 61 12 / 0.04);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .store .store-select:hover {
-  border-color: #d6c7b2;
+  border-color: #bdd6b1;
 }
 
 .store .store-select:focus-visible {
   outline: none;
-  border-color: #c2410c;
-  box-shadow: 0 0 0 3px rgb(194 65 12 / 0.15);
+  border-color: #1f7a0c;
+  box-shadow: 0 0 0 3px rgb(31 122 12 / 0.15);
 }
 
 .store .store-select option {
   background-color: #ffffff;
-  color: #1c2b30;
+  color: #14261a;
 }
 
 @keyframes store-float {

@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import { useCollection } from "@/hooks/use-collection";
 import { sum } from "@/lib/frontend-services/analytics";
 import { formatDate, inr } from "@/lib/frontend-services/calc";
-import { COLLECTIONS, readCollection } from "@/lib/frontend-services/collections";
-import { notifyCustomer } from "@/lib/frontend-services/notify";
+import { COLLECTIONS } from "@/lib/frontend-services/collections";
+import { processRefund } from "@/lib/frontend-services/actions";
 import type { Refund } from "@/types/commerce";
 
 /**
@@ -23,17 +23,9 @@ export default function RefundsPage() {
   const refunds = useCollection(COLLECTIONS.refunds);
 
   function markProcessed(r: Refund) {
-    refunds.patch(r.id, { status: "Processed", note: "Refund issued externally via the payment gateway." });
-    const order = readCollection(COLLECTIONS.orders).find((o) => o.id === r.orderId);
-    if (order) {
-      notifyCustomer(order.customerEmail, {
-        category: "Refund",
-        title: `Refund for order ${r.orderId} processed`,
-        message: `Your refund of ${inr(r.amount)} has been issued. It may take a few working days to reach your account.`,
-        link: `/store/account/orders/${r.orderId}`,
-      });
-    }
-    toast.success(`${r.id} marked as processed.`);
+    const result = processRefund(r.id);
+    if (result.ok) toast.success(result.message);
+    else toast.error(result.message);
   }
 
   const open = refunds.items.filter((r) => r.status === "Pending" || r.status === "Approved");

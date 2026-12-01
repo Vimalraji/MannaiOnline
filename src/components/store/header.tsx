@@ -72,7 +72,7 @@ function StoreNavigationLink({
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative inline-flex min-h-10 shrink-0 items-center gap-2 px-3 py-2 text-sm leading-5 font-medium text-[#1c2b30] transition-colors duration-300 ease-out hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 after:pointer-events-none after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none",
+        "group relative inline-flex min-h-10 shrink-0 items-center gap-2 px-3 py-2 text-sm leading-5 font-medium text-[#14261a] transition-colors duration-300 ease-out hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 after:pointer-events-none after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none",
         active && "text-primary after:scale-x-100",
         className,
       )}
@@ -230,7 +230,7 @@ function SearchBox() {
   };
 
   return (
-    <form onSubmit={go} role="search" className="relative z-20 flex h-10 min-w-0 flex-1 rounded-md border border-[#e8dfd2] bg-white">
+    <form onSubmit={go} role="search" className="relative z-20 flex h-10 min-w-0 flex-1 rounded-md border border-[#dae8d3] bg-white">
       <div ref={categoryRef} className="relative z-20 shrink-0" onKeyDown={onCategoryKeyDown}>
         <button
           ref={categoryTriggerRef}
@@ -245,12 +245,12 @@ function SearchBox() {
             if (categoryOpen) setCategoryOpen(false);
             else openCategoryMenu();
           }}
-          className={`flex h-10 w-16 shrink-0 items-center justify-between gap-1 rounded-l-md border-r border-[#e8dfd2] bg-[#f3ede4] px-2.5 text-xs font-medium text-[#1c2b30] transition-colors hover:bg-[#e8dfd2]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c2410c] sm:w-28 sm:px-3 lg:w-36`}
+          className={`flex h-10 w-16 shrink-0 items-center justify-between gap-1 rounded-l-md border-r border-[#dae8d3] bg-[#ecf5e7] px-2.5 text-xs font-medium text-[#14261a] transition-colors hover:bg-[#dae8d3]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1f7a0c] sm:w-28 sm:px-3 lg:w-36`}
         >
           <span className="min-w-0 truncate text-left">{selectedCategoryLabel}</span>
           <ChevronDown
             aria-hidden="true"
-            className={`size-3.5 shrink-0 text-[#0e3b43] transition-transform duration-200 ${categoryOpen ? "rotate-180" : ""}`}
+            className={`size-3.5 shrink-0 text-[#0a3d0c] transition-transform duration-200 ${categoryOpen ? "rotate-180" : ""}`}
           />
         </button>
         {categoryOpen ? (
@@ -258,7 +258,7 @@ function SearchBox() {
             id={categoryListId}
             role="listbox"
             aria-label="Product category"
-            className="absolute top-[calc(100%+0.35rem)] left-0 z-50 w-56 max-w-[calc(100vw-7rem)] overflow-hidden rounded-lg border border-[#e8dfd2] bg-white py-1.5 shadow-lg sm:max-w-[14rem]"
+            className="absolute top-[calc(100%+0.35rem)] left-0 z-50 w-56 max-w-[calc(100vw-7rem)] overflow-hidden rounded-lg border border-[#dae8d3] bg-white py-1.5 shadow-lg sm:max-w-[14rem]"
           >
             {categoryOptions.map((option, index) => {
               const selected = option.value === cat;
@@ -274,12 +274,12 @@ function SearchBox() {
                     onMouseEnter={() => setActiveCategoryIndex(index)}
                     className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors ${
                       selected
-                        ? "bg-[#f3ede4] font-semibold text-[#0e3b43]"
-                        : `text-[#1c2b30] hover:bg-[#faf7f2] ${active ? "bg-[#faf7f2]" : ""}`
+                        ? "bg-[#ecf5e7] font-semibold text-[#0a3d0c]"
+                        : `text-[#14261a] hover:bg-[#f7faf5] ${active ? "bg-[#f7faf5]" : ""}`
                     }`}
                   >
                     <span className="truncate">{option.label}</span>
-                    {selected ? <span className="size-1.5 shrink-0 rounded-full bg-[#c2410c]" aria-hidden="true" /> : null}
+                    {selected ? <span className="size-1.5 shrink-0 rounded-full bg-[#1f7a0c]" aria-hidden="true" /> : null}
                   </button>
                 </li>
               );
@@ -299,12 +299,12 @@ function SearchBox() {
         placeholder="Search refrigerators, sofas, TVs..."
         aria-label="Search products"
         autoComplete="off"
-        className="min-w-0 flex-1 bg-transparent px-3 pr-16 text-sm text-[#1c2b30] outline-none placeholder:text-[#64748B]"
+        className="min-w-0 flex-1 bg-transparent px-3 pr-16 text-sm text-[#14261a] outline-none placeholder:text-[#64748B]"
       />
       <SearchClearButton
         values={[q || appliedQ]}
         onClear={clearSearch}
-        inlineClassName="right-[calc(2.5rem+0.75rem)] text-[#64748B] hover:text-[#1c2b30] sm:right-[calc(3rem+0.75rem)]"
+        inlineClassName="right-[calc(2.5rem+0.75rem)] text-[#64748B] hover:text-[#14261a] sm:right-[calc(3rem+0.75rem)]"
       />
       <button
         type="submit"
@@ -314,14 +314,14 @@ function SearchBox() {
         <Search className="size-4" />
       </button>
       {focused && q.trim().length >= 2 ? (
-        <div className="absolute top-[calc(100%+0.35rem)] right-0 left-0 z-40 overflow-hidden rounded-md border border-[#e8dfd2] bg-white shadow-lg">
+        <div className="absolute top-[calc(100%+0.35rem)] right-0 left-0 z-40 overflow-hidden rounded-md border border-[#dae8d3] bg-white shadow-lg">
           {suggestions.length === 0 ? (
             <p className="px-4 py-3 text-sm text-[#64748B]">No products match “{q}”.</p>
           ) : (
             <ul>
               {suggestions.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/store/products/${p.id}`} onClick={() => setFocused(false)} className="flex items-center gap-3 px-3 py-2 text-sm text-[#1c2b30] hover:bg-[#f3ede4]">
+                  <Link href={`/store/products/${p.id}`} onClick={() => setFocused(false)} className="flex items-center gap-3 px-3 py-2 text-sm text-[#14261a] hover:bg-[#ecf5e7]">
                     <ProductThumb seed={p.categoryId} imageUrl={resolveProductImage(p)} alt="" className="size-9 shrink-0 rounded" />
                     <span className="min-w-0 flex-1 truncate">{p.name}</span>
                     <span className="text-xs font-semibold">{inr(p.price)}</span>
@@ -329,7 +329,7 @@ function SearchBox() {
                 </li>
               ))}
               <li>
-                <button type="submit" className="text-primary w-full border-t border-[#e8dfd2] px-4 py-2 text-left text-xs font-semibold hover:bg-[#f3ede4]">
+                <button type="submit" className="text-primary w-full border-t border-[#dae8d3] px-4 py-2 text-left text-xs font-semibold hover:bg-[#ecf5e7]">
                   See all results for “{q}”
                 </button>
               </li>
@@ -353,18 +353,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 print:hidden">
-      <div className="border-b border-[#e8dfd2] bg-white">
+      <div className="border-b border-[#dae8d3] bg-white">
         <div className="mx-auto flex max-w-7xl items-center gap-1.5 px-3 py-2.5 sm:gap-3 sm:px-4">
-          <button className="grid size-9 shrink-0 place-items-center rounded-md text-[#0e3b43] hover:bg-[#f3ede4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] sm:size-10 lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}>
+          <button className="grid size-9 shrink-0 place-items-center rounded-md text-[#0a3d0c] hover:bg-[#ecf5e7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a0c] sm:size-10 lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}>
             <Menu className="size-5" />
           </button>
           <Link href="/store" aria-label="Store home" className="mr-0.5 flex shrink-0 items-center sm:mr-1">
             <span className="sm:hidden"><BrandLogo compact /></span>
             <span className="hidden sm:block"><BrandLogo /></span>
           </Link>
-          <Link href="/store/account/orders" className="hidden shrink-0 text-xs leading-tight text-[#64748B] hover:text-[#0e3b43] md:mr-1 md:block">
+          <Link href="/store/account/orders" className="hidden shrink-0 text-xs leading-tight text-[#64748B] hover:text-[#0a3d0c] md:mr-1 md:block">
             Track
-            <span className="flex items-center gap-1 text-sm font-bold text-[#0e3b43]">
+            <span className="flex items-center gap-1 text-sm font-bold text-[#0a3d0c]">
               <MapPin className="size-3.5" /> Orders
             </span>
           </Link>
@@ -373,9 +373,9 @@ export function Header() {
           </Suspense>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="ml-0.5 shrink-0 text-left text-xs leading-tight text-[#64748B] hover:text-[#0e3b43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] sm:ml-0" aria-label="Account menu">
+              <button className="ml-0.5 shrink-0 text-left text-xs leading-tight text-[#64748B] hover:text-[#0a3d0c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a0c] sm:ml-0" aria-label="Account menu">
                 <span className="hidden sm:block">{customer ? `Hello, ${first}` : "Hello, sign in"}</span>
-                <span className="flex items-center gap-1.5 text-sm font-bold text-[#0e3b43]">
+                <span className="flex items-center gap-1.5 text-sm font-bold text-[#0a3d0c]">
                   <User className="size-4 sm:hidden" />
                   <span className="hidden sm:inline">Account</span>
                   <ChevronDown className="hidden size-3.5 sm:block" />
@@ -406,12 +406,12 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
           {customer ? (
-            <Link href="/store/account/notifications" aria-label={`Notifications, ${unread} unread`} className="relative ml-0.5 shrink-0 text-[#0e3b43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] sm:ml-0">
+            <Link href="/store/account/notifications" aria-label={`Notifications, ${unread} unread`} className="relative ml-0.5 shrink-0 text-[#0a3d0c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a0c] sm:ml-0">
               <Bell className="size-6" />
               {unread > 0 ? <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] leading-4 font-bold text-white">{unread}</span> : null}
             </Link>
           ) : null}
-          <Link href="/store/cart" aria-label={`Cart, ${count} items`} className="relative ml-0.5 flex shrink-0 items-center gap-1.5 text-[#0e3b43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] sm:ml-0">
+          <Link href="/store/cart" aria-label={`Cart, ${count} items`} className="relative ml-0.5 flex shrink-0 items-center gap-1.5 text-[#0a3d0c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1f7a0c] sm:ml-0">
             <span className="relative">
               <ShoppingCart className="size-6" />
               <span className="bg-primary absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full px-1 text-[10px] leading-4 font-bold">{count}</span>
@@ -420,7 +420,7 @@ export function Header() {
           </Link>
         </div>
       </div>
-      <nav aria-label="Store sections" className="hidden border-b border-[#e8dfd2] bg-white/95 lg:block">
+      <nav aria-label="Store sections" className="hidden border-b border-[#dae8d3] bg-white/95 lg:block">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-1.5">
           {NAV.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -439,7 +439,7 @@ export function Header() {
       </nav>
 
       <Sheet open={menu} onOpenChange={setMenu}>
-        <SheetContent side="left" className="bg-white text-[#1c2b30]">
+        <SheetContent side="left" className="bg-white text-[#14261a]">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SheetDescription className="sr-only">Store navigation</SheetDescription>
           <div className="border-b p-4"><BrandLogo /></div>
@@ -457,7 +457,7 @@ export function Header() {
             ))}
             <div className="my-2 border-t" />
             {customer ? (
-              <button className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 font-medium hover:bg-[#f3ede4]" onClick={() => { signOut(); setMenu(false); router.push("/store"); }}>
+              <button className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 font-medium hover:bg-[#ecf5e7]" onClick={() => { signOut(); setMenu(false); router.push("/store"); }}>
                 <LogOut className="size-4" /> Sign out
               </button>
             ) : (

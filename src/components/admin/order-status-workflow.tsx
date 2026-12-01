@@ -15,7 +15,6 @@ import { Field, Panel, Pill, SelectBox } from "@/components/admin/kit";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useSettings } from "@/hooks/use-collection";
 import { setOrderStatus } from "@/lib/frontend-services/actions";
 import {
   ORDER_WORKFLOW,
@@ -55,7 +54,6 @@ export function OrderStatusWorkflow({
   order: Order;
   onChanged?: () => void;
 }) {
-  const [settings] = useSettings();
   const [courier, setCourier] = useState(order.shipment.courier);
   const [awb, setAwb] = useState(order.shipment.awb);
   const [errors, setErrors] = useState<ShipmentErrors>({});
@@ -74,14 +72,13 @@ export function OrderStatusWorkflow({
   const courierOptions = useMemo(() => {
     const candidates = [
       ...COURIER_OPTIONS,
-      settings.shiprocketCourier,
       order.shipment.courier,
       courier,
     ];
     return Array.from(
       new Set(candidates.map((value) => value.trim()).filter(Boolean)),
     );
-  }, [settings.shiprocketCourier, order.shipment.courier, courier]);
+  }, [order.shipment.courier, courier]);
 
   const eventAt = (status: OrderStatus) =>
     order.timeline.find((event) => event.status === status)?.at;

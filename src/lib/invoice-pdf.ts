@@ -66,7 +66,7 @@ export async function downloadInvoicePdf(
   const [{ jsPDF }, { autoTable }, logo] = await Promise.all([
     import("jspdf"),
     import("jspdf-autotable"),
-    loadImage("/brand/sri-balamurugan-logo.png"),
+    loadImage("/brand/mannai-online-logo.png"),
   ]);
 
   const doc = new jsPDF({ unit: "mm", format: "a4" });
@@ -90,9 +90,9 @@ export async function downloadInvoicePdf(
 
   let y = 15;
   if (logo) {
-    const width = 70;
+    const width = 50;
     const height = (width * logo.naturalHeight) / logo.naturalWidth;
-    doc.addImage(logo, "PNG", left, y, width, height);
+    doc.addImage(logo, "PNG", left, y, width, height, undefined, "FAST");
     y += height + 7;
   } else {
     y += 5;
@@ -102,7 +102,7 @@ export async function downloadInvoicePdf(
   sellerY = write(settings.organizationAddress, left, sellerY + 1, { width: 90 });
   sellerY = write(`GSTIN: ${settings.organizationGstin}`, left, sellerY);
 
-  let metaY = write("TAX INVOICE", right, 39, { size: 14, bold: true, align: "right" }) + 2;
+  let metaY = write(invoice.status === "Void" ? "TAX INVOICE (VOID)" : "TAX INVOICE", right, 39, { size: 14, bold: true, align: "right" }) + 2;
   metaY = write(`No: ${invoice.number}`, right, metaY, { align: "right" });
   metaY = write(`Date: ${formatDate(invoice.issuedAt)}`, right, metaY, { align: "right" });
   metaY = write(`Order: ${order.id}`, right, metaY, { align: "right" });

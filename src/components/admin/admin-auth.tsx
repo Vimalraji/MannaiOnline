@@ -34,7 +34,7 @@ interface AdminAuthValue {
   homeHref: string | null;
 }
 
-export const DEMO_ADMIN = { email: "admin@sribalamurugan.in", password: "Admin@123" };
+export const DEMO_ADMIN = { email: "admin@mannaionline.in", password: "Admin@123" };
 
 const ALL_MENUS = ADMIN_NAV.flatMap((group) => group.items.map((item) => item.href));
 

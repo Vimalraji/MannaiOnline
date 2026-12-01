@@ -26,9 +26,9 @@ export const THEME_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
 export type AccentColor = HslaColor;
 
-/** Admin panel swatches. Default matches the Sri Balamurugan brand orange. */
+/** Admin panel swatches. Default matches the MannaiOnline brand green. */
 export const ACCENT_PALETTES = [
-  { id: "admin", label: "Brand Orange", color: { h: 21, s: 88, l: 40, a: 100 } },
+  { id: "admin", label: "Brand Green", color: { h: 110, s: 82, l: 40, a: 100 } },
   { id: "green", label: "Green", color: { h: 145, s: 72, l: 40, a: 100 } },
   { id: "emerald", label: "Emerald", color: { h: 155, s: 50, l: 34, a: 100 } },
   { id: "teal", label: "Teal", color: { h: 178, s: 62, l: 34, a: 100 } },
@@ -42,9 +42,9 @@ export type AccentPaletteId = (typeof ACCENT_PALETTES)[number]["id"];
 
 export const DEFAULT_ACCENT: AccentColor = ACCENT_PALETTES[0].color;
 
-export const ACCENT_COOKIE_NAME = "telecom.accent.v2";
-export const ACCENT_STORAGE_KEY = "telecom.accent.v2";
-export const ACCENT_SWATCHES_STORAGE_KEY = "telecom.accent.swatches.v2";
+export const ACCENT_COOKIE_NAME = "telecom.accent.v3";
+export const ACCENT_STORAGE_KEY = "telecom.accent.v3";
+export const ACCENT_SWATCHES_STORAGE_KEY = "telecom.accent.swatches.v3";
 export const ACCENT_SWATCHES_MAX = 8;
 
 const ACCENT_SERIAL_PATTERN = /^(\d{1,3})-(\d{1,3})-(\d{1,3})-(\d{1,3})$/;

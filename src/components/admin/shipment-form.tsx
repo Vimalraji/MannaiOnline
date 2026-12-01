@@ -8,7 +8,6 @@ import { updateShipment } from "@/lib/frontend-services/actions";
 import type { Shipment } from "@/types/commerce";
 
 const FIELDS: FieldDef[] = [
-  { name: "mode", label: "Delivery mode", type: "select", required: true, options: ["Manual", "Shiprocket"], hint: "Shiprocket is simulated in Phase 1." },
   { name: "courier", label: "Courier / provider", type: "text", required: true, placeholder: "DTDC Express" },
   { name: "awb", label: "AWB number", type: "text", required: true, placeholder: "AWB1234567890" },
   { name: "expectedDelivery", label: "Expected delivery", type: "date" },

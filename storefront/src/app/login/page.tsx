@@ -21,10 +21,10 @@ export default async function LoginPage() {
         ]}
       />
       <div className="mt-4 flex justify-between text-sm">
-        <Link href="/forgot-password" className="text-blue-600">
+        <Link href="/forgot-password" className="text-green-700">
           Forgot password?
         </Link>
-        <Link href="/register" className="text-blue-600">
+        <Link href="/register" className="text-green-700">
           Create an account
         </Link>
       </div>

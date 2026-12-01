@@ -80,12 +80,12 @@ export default function AddressesPage() {
                 {a.phone}
               </p>
               <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
-                <button className="text-blue-700" onClick={() => setEditing(a)}>
+                <button className="text-primary" onClick={() => setEditing(a)}>
                   Edit
                 </button>
                 {!a.isDefault ? (
                   <button
-                    className="text-blue-700"
+                    className="text-primary"
                     onClick={() => {
                       setDefaultAddress(a.id);
                       toast.success("Default address updated.");

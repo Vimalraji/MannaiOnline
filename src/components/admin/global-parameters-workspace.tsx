@@ -24,7 +24,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { useCollection, useSettings } from "@/hooks/use-collection";
 // import { inr } from "@/lib/frontend-services/calc";
 import { COLLECTIONS } from "@/lib/frontend-services/collections";
-import { COURIER_OPTIONS } from "@/lib/frontend-services/couriers";
 // import { INVOICE_EMAIL_PLACEHOLDERS, renderInvoiceTemplate, smtpProblem } from "@/lib/frontend-services/invoice-email";
 import {
   isValidGstin,
@@ -615,42 +614,29 @@ const SECTIONS: SectionDef[] = [
     tab: "Delivery",
     title: "Delivery Configuration",
     description:
-      "Manual or Shiprocket delivery, pickup location and delivery settings. Only one mode is active at a time.",
+      "Pickup location and delivery charge settings.",
     keys: [
-      "deliveryMode",
       "pickupLocation",
       "pickupPincode",
       "manualBaseCharge",
       "freeDeliveryEnabled",
       "freeShippingAbove",
-      "shiprocketEmail",
-      "shiprocketPassword",
-      "shiprocketCourier",
     ],
     validate: (d) => {
       const e: Errors = {};
-      requireText(e, d, "deliveryMode", "Delivery Mode");
       requireText(e, d, "pickupLocation", "Pickup Location");
       if (str(d, "pickupPincode") === "")
         e.pickupPincode = "Pickup PIN Code is required.";
       else if (!/^\d{6}$/.test(str(d, "pickupPincode")))
         e.pickupPincode = "Enter a valid 6-digit PIN code.";
-      if (str(d, "deliveryMode") === "Manual") {
-        if (str(d, "manualBaseCharge") !== "")
-          requireDecimal(e, d, "manualBaseCharge", "Delivery Charge");
-      }
+      if (str(d, "manualBaseCharge") !== "")
+        requireDecimal(e, d, "manualBaseCharge", "Delivery Charge");
       if (flag(d, "freeDeliveryEnabled")) {
         requireDecimal(e, d, "freeShippingAbove", "Free Delivery Above");
-      }
-      if (str(d, "deliveryMode") !== "Manual") {
-        requireText(e, d, "shiprocketEmail", "Shiprocket API email");
-        requireText(e, d, "shiprocketPassword", "Shiprocket API key");
       }
       return e;
     },
     toChanges: (d) => ({
-      deliveryMode:
-        str(d, "deliveryMode") === "Shiprocket" ? "Shiprocket" : "Manual",
       pickupLocation: str(d, "pickupLocation"),
       pickupPincode: str(d, "pickupPincode"),
       manualBaseCharge: isNumber(str(d, "manualBaseCharge"))
@@ -660,22 +646,10 @@ const SECTIONS: SectionDef[] = [
       freeShippingAbove: isNumber(str(d, "freeShippingAbove"))
         ? num(d, "freeShippingAbove")
         : 0,
-      shiprocketEmail: str(d, "shiprocketEmail"),
-      shiprocketPassword: str(d, "shiprocketPassword"),
-      shiprocketCourier: str(d, "shiprocketCourier"),
     }),
     render: (c) => {
-      const manual = str(c.draft, "deliveryMode") !== "Shiprocket";
       return (
         <>
-          <SelectField
-            c={c}
-            name="deliveryMode"
-            label="Delivery Mode"
-            options={["Manual", "Shiprocket"]}
-            required
-          />
-          <div className="hidden sm:block" />
           <TextField
             c={c}
             name="pickupLocation"
@@ -688,57 +662,24 @@ const SECTIONS: SectionDef[] = [
             label="Pickup PIN Code"
             required
           />
-          {manual ? (
-            <>
-              <ReadOnlyField
-                label="Manual Delivery Calculation"
-                value="Calculated from product weight, dimensions and the client-provided formula"
-              />
-              <div className="hidden sm:block" />
-              <TextField
-                c={c}
-                name="manualBaseCharge"
-                label="Delivery Charge (₹)"
-                type="number"
-                hint="Fixed charge, where applicable."
-              />
-              <Note>
-                The final weight/dimension-based manual formula is to be
-                provided by the client. The fixed-charge and free-delivery
-                settings must be reconciled with that formula to avoid
-                conflicting charges. For manual orders the Administrator enters
-                the AWB number against the order.
-              </Note>
-            </>
-          ) : (
-            <>
-              <TextField
-                c={c}
-                name="shiprocketEmail"
-                label="Shiprocket API Email"
-                type="email"
-                required
-              />
-              <TextField
-                c={c}
-                name="shiprocketPassword"
-                label="Shiprocket API Key"
-                type="password"
-                required
-              />
-              <SelectField
-                c={c}
-                name="shiprocketCourier"
-                label="Default Courier"
-                options={COURIER_OPTIONS}
-                hint="Courier preference maintained in Shiprocket, where supported."
-              />
-              <Note>
-                Credentials are kept in this browser only in this frontend
-                preview. No Shiprocket request is made.
-              </Note>
-            </>
-          )}
+          <ReadOnlyField
+            label="Delivery Calculation"
+            value="Calculated from product weight, dimensions and the client-provided formula"
+          />
+          <div className="hidden sm:block" />
+          <TextField
+            c={c}
+            name="manualBaseCharge"
+            label="Delivery Charge (₹)"
+            type="number"
+            hint="Fixed charge, where applicable."
+          />
+          <Note>
+            The final weight/dimension-based formula is to be provided by the
+            client. The fixed-charge and free-delivery settings must be
+            reconciled with that formula to avoid conflicting charges. The
+            Administrator enters the AWB number against each order.
+          </Note>
           <SwitchField
             c={c}
             name="freeDeliveryEnabled"

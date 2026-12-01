@@ -153,7 +153,7 @@ export function ProductsView({ presetCategory }: { presetCategory?: string }) {
           <div className="min-h-0 overflow-hidden pt-2">
             <button
               type="button"
-              className={`${radio} ${!category ? "bg-emerald-50 font-semibold" : "text-blue-700"}`}
+              className={`${radio} ${!category ? "bg-emerald-50 font-semibold" : "text-primary"}`}
               onClick={() => setCategory("")}
             >
               All
@@ -169,7 +169,7 @@ export function ProductsView({ presetCategory }: { presetCategory?: string }) {
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      className={`${radio} min-w-0 flex-1 ${category === c.id ? "bg-emerald-50 font-semibold" : "text-blue-700"}`}
+                      className={`${radio} min-w-0 flex-1 ${category === c.id ? "bg-emerald-50 font-semibold" : "text-primary"}`}
                       onClick={() => setCategory(c.id)}
                     >
                       <span className="truncate">{c.name}</span>
@@ -201,7 +201,7 @@ export function ProductsView({ presetCategory }: { presetCategory?: string }) {
                           <button
                             key={sub.id}
                             type="button"
-                            className={`${radio} pl-6 text-xs ${category === sub.id ? "bg-emerald-50 font-semibold" : "text-blue-700"}`}
+                            className={`${radio} pl-6 text-xs ${category === sub.id ? "bg-emerald-50 font-semibold" : "text-primary"}`}
                             onClick={() => setCategory(sub.id)}
                           >
                             {sub.name}
@@ -227,7 +227,7 @@ export function ProductsView({ presetCategory }: { presetCategory?: string }) {
               <button
                 key={b.id}
                 type="button"
-                className={`${radio} ${band === b.id ? "bg-emerald-50 font-semibold" : "text-blue-700"}`}
+                className={`${radio} ${band === b.id ? "bg-emerald-50 font-semibold" : "text-primary"}`}
                 onClick={() => setBand(band === b.id ? "" : b.id)}
               >
                 {b.label}
@@ -275,13 +275,13 @@ export function ProductsView({ presetCategory }: { presetCategory?: string }) {
           {filtersPanel}
         </aside>
         <div className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-[#e8dfd2] bg-white p-3 shadow-sm">
+          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-[#dae8d3] bg-white p-3 shadow-sm">
             <p className="text-sm text-[#64748B]">
               Showing <b>{slice.length}</b> of <b>{results.length}</b> results
             </p>
             <div className="ml-auto flex items-center gap-2">
               <button
-                className="flex items-center gap-1 rounded-lg border border-[#e8dfd2] bg-white px-3 py-1.5 text-sm font-medium text-[#1c2b30] shadow-sm transition-colors hover:border-[#d6c7b2] hover:bg-[#faf7f2] focus-visible:ring-2 focus-visible:ring-[#c2410c]/25 focus-visible:outline-none lg:hidden"
+                className="flex items-center gap-1 rounded-lg border border-[#dae8d3] bg-white px-3 py-1.5 text-sm font-medium text-[#14261a] shadow-sm transition-colors hover:border-[#bdd6b1] hover:bg-[#f7faf5] focus-visible:ring-2 focus-visible:ring-[#1f7a0c]/25 focus-visible:outline-none lg:hidden"
                 onClick={() => setFiltersOpen((o) => !o)}
                 aria-expanded={filtersOpen}
               >

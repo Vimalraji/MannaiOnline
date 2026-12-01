@@ -58,7 +58,7 @@ function ProductSection({ title, href, products }: { title: string; href: string
   return (
     <section aria-label={title} className="space-y-3">
       <div className="mb-4 flex items-end justify-between">
-        <h2 className="text-xl font-bold text-[#0e3b43] sm:text-2xl">{title}</h2>
+        <h2 className="text-xl font-bold text-[#0a3d0c] sm:text-2xl">{title}</h2>
         <Link
           href={href}
           className="text-primary-dark flex items-center gap-1 text-sm font-semibold hover:gap-2"
@@ -84,7 +84,7 @@ function ProductSection({ title, href, products }: { title: string; href: string
 function ShopByRoom(): ReactNode {
   return (
     <section aria-labelledby="shop-by-room" className="space-y-3">
-      <h2 id="shop-by-room" className="text-xl font-bold text-[#0e3b43] sm:text-2xl">
+      <h2 id="shop-by-room" className="text-xl font-bold text-[#0a3d0c] sm:text-2xl">
         Shop by Room
       </h2>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

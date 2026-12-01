@@ -33,9 +33,9 @@ import type { Banner, Campaign, CustomerNotification, InvoiceEmail, StoreSetting
 
 /** Same event `usePersistedJson` listens to, so hooks refresh after a write. */
 export const STORAGE_EVENT = "erp:local-storage";
-// Bumped with the Sri Balamurugan rebrand so browsers load the new catalogue seed
+// Bumped with the MannaiOnline rebrand so browsers load the new catalogue seed
 // instead of robotics data cached under the old key prefix.
-const PREFIX = "sribalamurugan.v1.";
+const PREFIX = "mannaionline.v1.";
 
 export interface CollectionDef<T> {
   readonly key: string;

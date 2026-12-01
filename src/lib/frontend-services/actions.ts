@@ -232,7 +232,6 @@ export function cancelOrder(
   const updated: Order = {
     ...order,
     orderStatus: "Cancelled",
-    paymentStatus: "Refunded",
     cancelReason: reason || "Cancelled by request",
     timeline: [
       ...order.timeline,
@@ -244,6 +243,12 @@ export function cancelOrder(
     orders.map((o) => (o.id === orderId ? updated : o)),
   );
   restock(order);
+  writeCollection(
+    COLLECTIONS.invoices,
+    readCollection(COLLECTIONS.invoices).map((i) =>
+      i.orderId === order.id ? { ...i, status: "Void" as const } : i,
+    ),
+  );
 
   const refunds = readCollection(COLLECTIONS.refunds);
   const refund: Refund = {
@@ -268,6 +273,44 @@ export function cancelOrder(
     data: updated,
     message: `Order ${order.id} cancelled. A refund request was raised.`,
   };
+}
+
+/** Marks a refund as paid out. A cancelled order only then counts as refunded. */
+export function processRefund(refundId: string): ActionResult<Refund> {
+  const refunds = readCollection(COLLECTIONS.refunds);
+  const refund = refunds.find((r) => r.id === refundId);
+  if (!refund) return fail("Refund not found.");
+  if (refund.status === "Processed")
+    return fail("This refund was already processed.");
+  const updated: Refund = {
+    ...refund,
+    status: "Processed",
+    note: "Refund issued externally via the payment gateway.",
+  };
+  writeCollection(
+    COLLECTIONS.refunds,
+    refunds.map((r) => (r.id === refundId ? updated : r)),
+  );
+  const orders = readCollection(COLLECTIONS.orders);
+  const order = orders.find((o) => o.id === refund.orderId);
+  if (order) {
+    // A part refund on a live order (e.g. goodwill) leaves its payment as it is.
+    if (order.orderStatus === "Cancelled") {
+      writeCollection(
+        COLLECTIONS.orders,
+        orders.map((o) =>
+          o.id === order.id ? { ...o, paymentStatus: "Refunded" as const } : o,
+        ),
+      );
+    }
+    notifyCustomer(order.customerEmail, {
+      category: "Refund",
+      title: `Refund for order ${order.id} processed`,
+      message: `Your refund of ${inr(refund.amount)} has been issued. It may take a few working days to reach your account.`,
+      link: `/store/account/orders/${order.id}`,
+    });
+  }
+  return { ok: true, data: updated, message: `${refund.id} marked as processed.` };
 }
 
 /**
@@ -462,6 +505,53 @@ export function adjustStock(
     ok: true,
     data: updated,
     message: `Stock for ${product.name} is now ${updated.stock}.`,
+  };
+}
+
+/** Manual stock entry outside purchases and sales. */
+export function recordStockEntry(input: {
+  productId: string;
+  type: "Stock In" | "Stock Out";
+  quantity: number;
+  reference: string;
+  note: string;
+}): ActionResult<Product> {
+  const products = readCollection(COLLECTIONS.products);
+  const product = products.find((p) => p.id === input.productId);
+  if (!product) return fail("Select a product.");
+  if (!Number.isInteger(input.quantity) || input.quantity <= 0)
+    return fail("Quantity must be a whole number above zero.");
+  if (!input.note.trim()) return fail("Enter a reason.");
+  const out = input.type === "Stock Out";
+  // Units reserved for open orders cannot be taken out.
+  const available = Math.max(0, product.stock - product.reserved);
+  if (out && input.quantity > available)
+    return fail(`Only ${available} unit(s) are available to take out.`);
+  const delta = out ? -input.quantity : input.quantity;
+  const updated = {
+    ...product,
+    stock: product.stock + delta,
+    updatedAt: nowIso(),
+  };
+  writeCollection(
+    COLLECTIONS.products,
+    products.map((p) => (p.id === product.id ? updated : p)),
+  );
+  writeCollection(
+    COLLECTIONS.movements,
+    addMovement(readCollection(COLLECTIONS.movements), {
+      productId: product.id,
+      type: input.type,
+      quantity: delta,
+      balanceAfter: updated.stock,
+      reference: input.reference.trim() || "Manual",
+      note: input.note.trim(),
+    }),
+  );
+  return {
+    ok: true,
+    data: updated,
+    message: `${input.type} saved. ${product.name} now has ${updated.stock} in stock.`,
   };
 }
 

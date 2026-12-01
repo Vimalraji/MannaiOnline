@@ -7,8 +7,8 @@ import { getCurrentAccount } from "@/lib/current-account";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sri Balamurugan Home Appliances & Furniture",
-  description: "Home appliances and furniture from Sri Balamurugan Home Appliances.",
+  title: "MannaiOnline Home Appliances & Furniture",
+  description: "Home appliances and furniture from MannaiOnline Home Appliances.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +20,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="border-b border-slate-200 bg-white">
           <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
             <Link href="/" className="text-lg font-semibold">
-              Sri Balamurugan Home Appliances
+              MannaiOnline Home Appliances
             </Link>
             <div className="flex items-center gap-4 text-sm">
               {account ? (
@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Link href="/login">Sign in</Link>
                   <Link
                     href="/register"
-                    className="rounded-md bg-orange-700 px-3 py-1.5 font-medium text-white"
+                    className="rounded-md bg-green-800 px-3 py-1.5 font-medium text-white"
                   >
                     Register
                   </Link>

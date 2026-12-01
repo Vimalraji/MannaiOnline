@@ -13,7 +13,7 @@ export function VerifyEmailButton({ token }: { token: string }) {
     return (
       <p className="text-sm">
         Your email is verified.{" "}
-        <Link href="/login" className="text-blue-600">
+        <Link href="/login" className="text-green-700">
           Sign in
         </Link>
       </p>
@@ -37,7 +37,7 @@ export function VerifyEmailButton({ token }: { token: string }) {
             setResult(res.ok ? { ok: true, message: "" } : { ok: false, message: res.message });
           })
         }
-        className="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+        className="w-full rounded-md bg-green-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
       >
         {pending ? "Verifying…" : "Verify email"}
       </button>

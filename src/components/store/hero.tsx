@@ -9,7 +9,7 @@ import { COLLECTIONS } from "@/lib/frontend-services/collections";
 
 const HERO_TITLE = "Everything Your Home Needs, Under One Roof";
 const HERO_DESCRIPTION =
-  "Top-brand home appliances and handcrafted furniture at the best prices - with genuine warranty, careful delivery and friendly service from Sri Balamurugan.";
+  "Top-brand home appliances and handcrafted furniture at the best prices - with genuine warranty, careful delivery and friendly service from MannaiOnline.";
 const HERO_IMAGE = "/images/catalog/living-room-bright.webp";
 
 export function Hero() {

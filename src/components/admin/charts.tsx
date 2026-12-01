@@ -16,9 +16,9 @@ export interface Point {
 
 const COLORS = [
   "var(--primary)",
-  "oklch(0.45 0.09 250)",
+  "oklch(0.52 0.15 142)",
   "oklch(0.72 0.14 75)",
-  "oklch(0.6 0.12 200)",
+  "oklch(0.6 0.12 230)",
   "oklch(0.55 0.19 26)",
   "oklch(0.6 0.02 250)",
 ];

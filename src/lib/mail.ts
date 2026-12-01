@@ -189,9 +189,9 @@ function buildAccountWelcomeHtml(input: {
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
           <tr>
-            <td style="background:#0f766e;padding:28px 32px;">
+            <td style="background:#1f7a0c;padding:28px 32px;">
               <p style="margin:0;font-size:20px;font-weight:700;letter-spacing:0.02em;color:#ffffff;">${appName}</p>
-              <p style="margin:8px 0 0;font-size:13px;color:#ccfbf1;">Account created</p>
+              <p style="margin:8px 0 0;font-size:13px;color:#dcf3d3;">Account created</p>
             </td>
           </tr>
           <tr>
@@ -215,7 +215,7 @@ function buildAccountWelcomeHtml(input: {
 
               <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 0 28px;">
                 <tr>
-                  <td style="border-radius:8px;background:#0f766e;">
+                  <td style="border-radius:8px;background:#1f7a0c;">
                     <a href="${loginUrl}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
                       Login to ${appName}
                     </a>

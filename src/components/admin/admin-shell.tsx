@@ -44,7 +44,7 @@ import { usePersistedJson } from "@/hooks/use-persisted-json";
 import { COLLECTIONS } from "@/lib/frontend-services/collections";
 import { cn } from "@/lib/utils";
 
-const COLLAPSE_KEY = "sribalamurugan.v1.admin-sidebar-collapsed";
+const COLLAPSE_KEY = "mannaionline.v1.admin-sidebar-collapsed";
 
 function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -59,7 +59,7 @@ function Brand({ collapsed }: { collapsed?: boolean }) {
         collapsed && "justify-center px-2",
       )}
     >
-      <BrandLogo size="small" compact={collapsed} tone="inherit" className="text-sidebar-foreground shrink-0" />
+      <BrandLogo size="small" compact={collapsed} className="shrink-0" />
     </Link>
   );
 }

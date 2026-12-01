@@ -1,5 +1,5 @@
 /**
- * Phase 1 (frontend-only) domain models for the Sri Balamurugan Home Appliances & Furniture store.
+ * Phase 1 (frontend-only) domain models for the MannaiOnline Home Appliances & Furniture store.
  *
  * These mirror what the Phase 2 API is expected to return, so the UI can later
  * swap the mock services for real ones without reshaping its props.
@@ -102,6 +102,8 @@ export interface Customer {
   phone: string;
   status: RecordStatus;
   emailVerified: boolean;
+  /** Frontend-only demo credential kept in browser storage; a real backend must hash it. */
+  password?: string;
   addresses: Address[];
   createdAt: string;
 }
@@ -109,7 +111,6 @@ export interface Customer {
 export type OrderStatus =
   "Order Received" | "Packing" | "Shipment" | "Delivered" | "Cancelled";
 export type PaymentStatus = "Paid" | "Pending" | "Failed" | "Refunded";
-export type DeliveryMode = "Manual" | "Shiprocket";
 
 export interface OrderItem {
   productId: string;
@@ -126,7 +127,6 @@ export interface TimelineEvent {
 }
 
 export interface Shipment {
-  mode: DeliveryMode;
   courier: string;
   awb: string;
   trackingUrl: string;
@@ -163,7 +163,13 @@ export interface Order {
 }
 
 export type StockMovementType =
-  "Purchase" | "Sale" | "Adjustment" | "Cancellation" | "Opening";
+  | "Purchase"
+  | "Sale"
+  | "Adjustment"
+  | "Cancellation"
+  | "Opening"
+  | "Stock In"
+  | "Stock Out";
 
 export interface StockMovement {
   id: string;
@@ -452,7 +458,6 @@ export interface StoreSettings {
   currency: string;
   pricingMarginPercent: number;
   gstPercent: number;
-  deliveryMode: DeliveryMode;
   manualBaseCharge: number;
   manualPerKgCharge: number;
   freeDeliveryEnabled: boolean;
@@ -473,9 +478,6 @@ export interface StoreSettings {
   maxOrderQuantity: number;
   gstEnabled: boolean;
   pickupPincode: string;
-  shiprocketEmail: string;
-  shiprocketPassword: string;
-  shiprocketCourier: string;
   razorpayKeyId: string;
   razorpayKeySecret: string;
   senderEmail: string;

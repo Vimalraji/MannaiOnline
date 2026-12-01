@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { DEMO_CUSTOMER_PASSWORD } from "@/data/mock-customers";
 import { useCollection, useHydrated } from "@/hooks/use-collection";
 import { usePersistedJson } from "@/hooks/use-persisted-json";
 import {
@@ -32,8 +33,8 @@ import type { Address, Customer } from "@/types/commerce";
 
 /**
  * Simulated customer authentication (Phase 1). The session is only a customer id
- * in localStorage; no password is stored or verified. Any password of 8+
- * characters signs in an existing customer email.
+ * in localStorage. Passwords are kept unhashed in this browser for the demo;
+ * accounts without one use the demo password.
  *
  * Registration needs email verification: the account is created unverified and
  * can sign in only after the emailed code is confirmed. The code is shown on the
@@ -52,6 +53,7 @@ interface AuthValue {
     lastName: string;
     email: string;
     phone: string;
+    password: string;
   }) => Result;
   /** Issues a fresh verification code for the email address. */
   sendVerificationCode: (email: string) => void;
@@ -92,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const found = customers.items.find(
         (c) => c.email.toLowerCase() === email.trim().toLowerCase(),
       );
-      if (!found || password.length < 8)
+      if (!found || password !== (found.password ?? DEMO_CUSTOMER_PASSWORD))
         return { ok: false, error: "Invalid email or password." };
       if (found.status !== "Active")
         return {
@@ -198,6 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         phone,
         status: "Active",
         emailVerified: false,
+        password: data.password,
         addresses: [],
         createdAt: nowIso(),
       });

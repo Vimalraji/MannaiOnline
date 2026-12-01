@@ -36,7 +36,7 @@ export function AddressList({ addresses }: { addresses: readonly AddressView[] }
           <p className="font-medium">
             {a.label || a.recipient}
             {a.isDefault ? (
-              <span className="ml-2 rounded bg-blue-100 px-1.5 py-0.5 text-xs text-blue-700">Default</span>
+              <span className="ml-2 rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800">Default</span>
             ) : null}
           </p>
           <p>{a.recipient}</p>
@@ -50,7 +50,7 @@ export function AddressList({ addresses }: { addresses: readonly AddressView[] }
                 type="button"
                 disabled={pending}
                 onClick={() => run(makeDefaultAddressAction, a.id)}
-                className="text-blue-600 disabled:opacity-60"
+                className="text-green-700 disabled:opacity-60"
               >
                 Make default
               </button>

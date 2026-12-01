@@ -9,7 +9,7 @@ import { AdminAuthProvider } from "@/components/admin/admin-auth";
  * secrets. Phase 2 replaces the mock services with the real API.
  */
 export const metadata: Metadata = {
-  title: { default: "Admin Console · Sri Balamurugan", template: "%s · Sri Balamurugan Admin" },
+  title: { default: "Admin Console · MannaiOnline", template: "%s · MannaiOnline Admin" },
   robots: { index: false, follow: false },
 };
 

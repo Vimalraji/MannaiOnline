@@ -205,7 +205,7 @@ export function BulkUploadDialog({
       }
     >
       <div className="space-y-4">
-        <Button variant="outline" onClick={() => downloadCsv("SriBalamurugan_Product_Template", [TEMPLATE_ROW])}>
+        <Button variant="outline" onClick={() => downloadCsv("MannaiOnline_Product_Template", [TEMPLATE_ROW])}>
           <DownloadIcon /> Download CSV Template
         </Button>
         <label className="border-border hover:border-primary/50 flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center">

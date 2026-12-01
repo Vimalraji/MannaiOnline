@@ -56,10 +56,10 @@ export default function AdminLoginPage() {
     <main className="bg-sidebar flex min-h-dvh items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl p-7 shadow-xl">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <BrandLogo size="small" className="shrink-0" />
+          <BrandLogo className="shrink-0" />
           <div>
             <h1 className="font-display text-xl font-semibold">Admin Console</h1>
-            <p className="text-muted-foreground text-sm">Sign in to manage Sri Balamurugan Home Appliances &amp; Furniture</p>
+            <p className="text-muted-foreground text-sm">Sign in to manage MannaiOnline Home Appliances &amp; Furniture</p>
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
             </p>
           ) : null}
           <Field label="Email" required error={errors.email?.message}>
-            <Input type="email" autoComplete="username" placeholder="admin@sribalamurugan.in" aria-invalid={Boolean(errors.email)} {...register("email")} />
+            <Input type="email" autoComplete="username" placeholder="admin@mannaionline.in" aria-invalid={Boolean(errors.email)} {...register("email")} />
           </Field>
           <Field label="Password" required error={errors.password?.message}>
             <div className="relative">

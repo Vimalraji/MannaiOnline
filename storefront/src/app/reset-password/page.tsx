@@ -16,7 +16,7 @@ export default async function ResetPasswordPage({
       <AuthCard title="Reset link missing">
         <p className="text-sm">
           This link is incomplete.{" "}
-          <Link href="/forgot-password" className="text-blue-600">
+          <Link href="/forgot-password" className="text-green-700">
             Request a new one
           </Link>
         </p>

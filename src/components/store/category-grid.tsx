@@ -37,7 +37,7 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   package: Package,
 };
 
-const TINTS = ["bg-orange-50", "bg-teal-50", "bg-amber-50", "bg-sky-50", "bg-rose-50", "bg-emerald-50"];
+const TINTS = ["bg-green-50", "bg-lime-50", "bg-emerald-50", "bg-green-100", "bg-lime-100", "bg-emerald-100"];
 
 function CategoryTile({ category, index }: { category: Category; index: number }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -60,7 +60,7 @@ function CategoryTile({ category, index }: { category: Category; index: number }
         />
       ) : (
         <span className={`${TINTS[index % TINTS.length]} grid aspect-[4/3] w-full place-items-center`}>
-          <Icon className="size-9 text-[#0e3b43]" aria-hidden="true" />
+          <Icon className="size-9 text-[#0a3d0c]" aria-hidden="true" />
         </span>
       )}
       <span className="flex flex-1 flex-col items-center px-2 py-3">

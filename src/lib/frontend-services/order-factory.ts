@@ -12,8 +12,7 @@ import type {
 import { ORDER_FLOW, calcShipping } from "./calc";
 import { calcGst } from "./gst";
 
-export const EMPTY_SHIPMENT = (settings: StoreSettings): Shipment => ({
-  mode: settings.deliveryMode,
+export const EMPTY_SHIPMENT = (): Shipment => ({
   courier: "",
   awb: "",
   trackingUrl: "",
@@ -70,11 +69,10 @@ export function buildOrder(input: BuildOrderInput): Order {
   const gst = calcGst(taxable, input.settings, input.shippingAddress.state);
   const tax = gst.total;
   const shipping = calcShipping(input.settings, input.weights, taxable);
-  const shipment = EMPTY_SHIPMENT(input.settings);
+  const shipment = EMPTY_SHIPMENT();
 
   if (status === "Shipment" || status === "Delivered") {
-    shipment.courier =
-      input.settings.deliveryMode === "Shiprocket" ? input.settings.shiprocketCourier || "Delhivery Surface" : "DTDC Express";
+    shipment.courier = "DTDC Express";
     shipment.awb = `AWB${(Math.abs(hash(input.id)) % 9_000_000_000) + 1_000_000_000}`;
     shipment.trackingUrl = `https://track.example.com/${shipment.awb}`;
     shipment.expectedDelivery = addHours(input.createdAt, 24 * 5);

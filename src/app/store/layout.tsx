@@ -13,8 +13,8 @@ import { Header } from "@/components/store/header";
  * Fonts and the CSP nonce come from the root layout.
  */
 export const metadata: Metadata = {
-  title: { absolute: "Sri Balamurugan Home Appliances & Furniture" },
-  description: "Shop refrigerators, washing machines, TVs, ACs, kitchen appliances, sofas, beds, wardrobes and more from Sri Balamurugan Home Appliances & Furniture.",
+  title: { absolute: "MannaiOnline Home Appliances & Furniture" },
+  description: "Shop refrigerators, washing machines, TVs, ACs, kitchen appliances, sofas, beds, wardrobes and more from MannaiOnline Home Appliances & Furniture.",
   // The root layout marks the admin console noindex; the storefront is public.
   robots: { index: true, follow: true },
 };

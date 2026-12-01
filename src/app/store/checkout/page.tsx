@@ -208,7 +208,7 @@ function CheckoutContent() {
             ) : (
               <button
                 onClick={() => setAdding(true)}
-                className="mt-3 flex items-center gap-1 text-sm font-semibold text-blue-700"
+                className="mt-3 flex items-center gap-1 text-sm font-semibold text-primary"
               >
                 <Plus className="size-4" /> Add new address
               </button>
@@ -242,11 +242,7 @@ function CheckoutContent() {
               <input type="radio" checked readOnly />{" "}
               <Truck className="size-4" />
               <span className="flex-1">
-                <b>Standard delivery</b> (
-                {settings.deliveryMode === "Manual"
-                  ? "calculated by weight"
-                  : "courier rate via Shiprocket (simulated)"}
-                )
+                <b>Standard delivery</b> (calculated by weight)
               </span>
               <b>{cart.shipping === 0 ? "Free" : inr(cart.shipping)}</b>
             </label>
