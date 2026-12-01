@@ -24,6 +24,7 @@ import {
   verificationKey,
   type VerificationStore,
 } from "@/lib/frontend-services/email-verification";
+import { NOT_SERVICEABLE_MESSAGE, isServiceablePincode } from "@/lib/frontend-services/pincodes";
 import {
   EMAIL_PATTERN,
   isValidMobileNumber,
@@ -54,6 +55,7 @@ interface AuthValue {
     email: string;
     phone: string;
     password: string;
+    pincode: string;
   }) => Result;
   /** Issues a fresh verification code for the email address. */
   sendVerificationCode: (email: string) => void;
@@ -83,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       EMPTY_VERIFICATION_STORE,
     );
   const customers = useCollection(COLLECTIONS.customers);
+  const { items: pincodes } = useCollection(COLLECTIONS.pincodes);
   const ready = useHydrated();
   const customer = useMemo(
     () => customers.items.find((c) => c.id === sessionId) ?? null,
@@ -182,6 +185,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           ok: false,
           error: "Enter a valid 10-digit phone number (numbers only).",
         };
+      const pincode = data.pincode.trim();
+      if (!isServiceablePincode(pincode, pincodes))
+        return { ok: false, error: NOT_SERVICEABLE_MESSAGE };
       if (
         customers.items.some(
           (c) => c.email.toLowerCase() === email.toLowerCase(),
@@ -201,6 +207,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         status: "Active",
         emailVerified: false,
         password: data.password,
+        pincode,
         addresses: [],
         createdAt: nowIso(),
       });
@@ -208,7 +215,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendVerificationCode(created.email);
       return { ok: true };
     },
-    [customers, sendVerificationCode],
+    [customers, pincodes, sendVerificationCode],
   );
 
   const signOut = useCallback(() => updateSession(() => null), [updateSession]);

@@ -108,6 +108,7 @@ export function CustomerManagementWorkspace() {
         detailItem("Customer ID", viewing.id),
         detailItem("Customer Name", viewing.name),
         detailItem("Email Address", viewing.email),
+        detailItem("Registered PIN Code", viewing.pincode),
         detailItem("Mobile Number", viewing.phone),
         { label: "Account Status", value: <Pill value={viewing.status} /> },
         detailItem("Email Verification", viewing.emailVerified ? "Verified" : "Not verified"),

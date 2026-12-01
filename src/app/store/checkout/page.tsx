@@ -19,9 +19,11 @@ import { useAuth } from "@/components/store/auth-context";
 import { OrderSummary, PromoBox } from "@/components/store/cart-widgets";
 import { useCart } from "@/components/store/cart-context";
 import { RequireCustomer } from "@/components/store/require-customer";
-import { useSettings } from "@/hooks/use-collection";
+import { useCollection, useSettings } from "@/hooks/use-collection";
 import { placeOrder } from "@/lib/frontend-services/actions";
 import { inr } from "@/lib/frontend-services/calc";
+import { COLLECTIONS } from "@/lib/frontend-services/collections";
+import { NOT_SERVICEABLE_MESSAGE, isServiceablePincode } from "@/lib/frontend-services/pincodes";
 import type { Address } from "@/types/commerce";
 
 const PAYMENTS = [
@@ -71,6 +73,7 @@ function CheckoutContent() {
   const cart = useCart();
   const router = useRouter();
   const [settings] = useSettings();
+  const { items: pincodes } = useCollection(COLLECTIONS.pincodes);
   const addresses = customer?.addresses ?? [];
   const [shipId, setShipId] = useState("");
   const [billId, setBillId] = useState("");
@@ -88,6 +91,8 @@ function CheckoutContent() {
   const bill = sameBilling
     ? ship
     : (addresses.find((a) => a.id === billId) ?? ship);
+
+  const unserviceable = Boolean(ship) && !isServiceablePincode(ship!.pincode, pincodes);
 
   // GP-03: the delivery state decides CGST + SGST or IGST in the order summary.
   const { setDeliveryState } = cart;
@@ -121,6 +126,7 @@ function CheckoutContent() {
   function place() {
     setError("");
     if (!ship) return setError("Add a delivery address to continue.");
+    if (unserviceable) return setError(NOT_SERVICEABLE_MESSAGE);
     if (!bill) return setError("Select a billing address.");
     if (!chosen)
       return setError(
@@ -192,6 +198,11 @@ function CheckoutContent() {
                 />
               ))}
             </div>
+            {unserviceable ? (
+              <p role="alert" className="mt-3 rounded-md bg-rose-50 px-3 py-2 text-sm text-rose-700">
+                {NOT_SERVICEABLE_MESSAGE}
+              </p>
+            ) : null}
             {adding ? (
               <div className="mt-4 rounded-md bg-slate-50 p-4">
                 <AddressForm
@@ -338,7 +349,7 @@ function CheckoutContent() {
           </label>
           <button
             onClick={place}
-            disabled={placing || !accepted || !chosen}
+            disabled={placing || !accepted || !chosen || unserviceable}
             className="bg-primary hover:bg-primary-hover flex w-full items-center justify-center gap-2 rounded-md py-3 text-sm font-bold text-white disabled:opacity-70"
           >
             {placing ? (

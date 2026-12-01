@@ -93,6 +93,15 @@ export interface Address {
   isDefault: boolean;
 }
 
+/** A delivery area managed by the Administrator. */
+export interface ServicePincode {
+  id: string;
+  pincode: string;
+  area: string;
+  status: RecordStatus;
+  createdAt: string;
+}
+
 export interface Customer {
   id: string;
   name: string;
@@ -104,6 +113,8 @@ export interface Customer {
   emailVerified: boolean;
   /** Frontend-only demo credential kept in browser storage; a real backend must hash it. */
   password?: string;
+  /** PIN code given at registration (absent on older accounts). */
+  pincode?: string;
   addresses: Address[];
   createdAt: string;
 }

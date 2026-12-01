@@ -30,6 +30,7 @@ import {
   writeCollection,
 } from "./collections";
 import { notifyCustomer } from "./notify";
+import { NOT_SERVICEABLE_MESSAGE, isServiceablePincode } from "./pincodes";
 import { buildOrder } from "./order-factory";
 
 /**
@@ -79,6 +80,8 @@ export function placeOrder(input: PlaceOrderInput): ActionResult<Order> {
   const customer = customers.find((c) => c.id === input.customerId);
   if (!customer)
     return fail("Customer account not found. Please sign in again.");
+  if (!isServiceablePincode(input.shippingAddress.pincode, readCollection(COLLECTIONS.pincodes)))
+    return fail(NOT_SERVICEABLE_MESSAGE);
 
   const products = readCollection(COLLECTIONS.products);
   const items: OrderItem[] = [];

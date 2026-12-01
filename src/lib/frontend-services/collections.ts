@@ -20,7 +20,7 @@ import {
 } from "@/data/mock-orders";
 import { MOCK_PRODUCTS } from "@/data/mock-products";
 import { MOCK_VENDORS } from "@/data/mock-vendors";
-import type { Banner, Campaign, CustomerNotification, InvoiceEmail, StoreSettings } from "@/types/commerce";
+import type { Banner, Campaign, CustomerNotification, InvoiceEmail, ServicePincode, StoreSettings } from "@/types/commerce";
 
 /**
  * Frontend-only persistence. Every "table" is a JSON array in localStorage that
@@ -67,6 +67,7 @@ export const COLLECTIONS = {
   research: def("research", MOCK_RESEARCH),
   support: def("support", MOCK_SUPPORT),
   branches: def("branches", MOCK_BRANCHES),
+  pincodes: def<ServicePincode>("pincodes", []),
   adminUsers: def("admin-users", MOCK_ADMIN_USERS),
   roles: def("roles", MOCK_ROLES),
 } as const;

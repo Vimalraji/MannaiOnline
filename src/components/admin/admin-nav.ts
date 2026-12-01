@@ -9,6 +9,7 @@ import {
   FlaskConicalIcon,
   GraduationCapIcon,
   ImageIcon,
+  MapPinIcon,
   HeadphonesIcon,
   LayoutDashboardIcon,
   MegaphoneIcon,
@@ -60,6 +61,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         href: p("administration/users"),
         icon: UsersIcon,
       },
+      { label: "Pincodes", href: p("pincodes"), icon: MapPinIcon },
       {
         label: "Global Parameters",
         href: p("administration/global-parameters"),

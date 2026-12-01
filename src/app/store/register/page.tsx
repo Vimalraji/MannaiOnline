@@ -13,6 +13,7 @@ import {
   isValidMobileNumber,
   sanitizeMobileNumber,
 } from "@/lib/frontend-services/validation";
+import { PINCODE_PATTERN } from "@/lib/frontend-services/pincodes";
 
 const schema = z
   .object({
@@ -27,6 +28,7 @@ const schema = z
       .string()
       .trim()
       .refine(isValidMobileNumber, "Enter a valid 10-digit phone number"),
+    pincode: z.string().trim().regex(PINCODE_PATTERN, "Enter a valid 6-digit PIN code"),
     password: z
       .string()
       .min(8, "At least 8 characters")
@@ -72,6 +74,7 @@ export default function RegisterPage() {
           const r = registerCustomer({
             firstName: v.firstName,
             password: v.password,
+            pincode: v.pincode,
             lastName: v.lastName,
             email: v.email,
             phone: v.phone,
@@ -141,6 +144,22 @@ export default function RegisterPage() {
             })}
           />
           <FieldError message={errors.phone?.message} />
+        </label>
+        <label className="block text-sm font-medium">
+          PIN code
+          <input
+            inputMode="numeric"
+            maxLength={6}
+            autoComplete="postal-code"
+            className={authInput}
+            aria-invalid={Boolean(errors.pincode)}
+            {...register("pincode", {
+              onChange: (event: ChangeEvent<HTMLInputElement>) => {
+                event.target.value = event.target.value.replace(/\D/g, "");
+              },
+            })}
+          />
+          <FieldError message={errors.pincode?.message} />
         </label>
         <label className="block text-sm font-medium">
           Password
